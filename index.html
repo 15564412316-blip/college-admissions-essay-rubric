@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Admissions Essay Rubric &amp; Word/Cliché Checker (Common App, UC PIQ, UCAS 2026/2027)</title>
+  <meta name="description" content="Official word and character limits for US Common App (650 words), UC PIQs (350 words), and UK UCAS 2026/2027 (3 questions, 4,000 chars), plus a 6-dimension rubric and real-time cliché checker." />
+  <link rel="canonical" href="https://15564412316-blip.github.io/college-admissions-essay-rubric/" />
+  <meta property="og:title" content="College Admissions Essay Rubric & Live Word/Cliché Checker" />
+  <meta property="og:description" content="Compare Common App, UC PIQ, and UCAS 2026/2027 3-question rules, inspect the 6-dimension rubric, and check your draft client-side." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://15564412316-blip.github.io/college-admissions-essay-rubric/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "College Admissions Essay Rubric & Word/Cliché Checker",
+    "url": "https://15564412316-blip.github.io/college-admissions-essay-rubric/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "Comparison table for Common App, UC PIQ, and UCAS 2026/2027 personal statement rules, 6-dimension evaluation rubric, and browser-based word/character/cliché checker."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-dark: #1e40af;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; color: var(--accent-dark); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 800px; font-size: 1rem; }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .nav-pills a {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    .nav-pills a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
+    main { padding: 28px 0 56px; display: flex; flex-direction: column; gap: 30px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 6px; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .section-desc { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+
+    /* Mode Tabs & Controls */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover { background: var(--surface-alt); }
+    button.active, button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    button.active:hover, button.primary:hover { background: var(--accent-dark); }
+
+    .checker-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .checker-layout { grid-template-columns: 1fr; }
+    }
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text);
+      resize: vertical;
+      background: #ffffff;
+    }
+    textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    .ucas-group { display: flex; flex-direction: column; gap: 12px; }
+    .ucas-q {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .ucas-q label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ucas-q textarea { min-height: 105px; }
+    .q-meta { font-size: 0.78rem; font-weight: 600; }
+
+    /* Stats Sidebar */
+    .stats-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .progress-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .st-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .st-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .st-err { background: var(--err-bg); color: var(--err-text); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .metric-val { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+    .metric-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .cliche-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .cliche-box h3 { margin: 0 0 8px; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; }
+    .cliche-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 230px; overflow-y: auto; }
+    .cliche-item {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+    .cliche-phrase { font-weight: 700; color: #92400e; }
+    .cliche-tip { color: #475569; margin-top: 2px; }
+    .cliche-clean { font-size: 0.85rem; color: var(--ok-text); background: var(--ok-bg); padding: 9px 10px; border-radius: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    tr:hover td { background: #f8fafc; }
+    .band { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-bottom: 4px; }
+    .band-5 { background: var(--ok-bg); color: var(--ok-text); }
+    .band-3 { background: var(--warn-bg); color: var(--warn-text); }
+    .band-1 { background: var(--err-bg); color: var(--err-text); }
+
+    .cta-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .cta-links a {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">US Common App · UC PIQs · UK UCAS 2026/2027</span>
+      <h1>College Admissions Essay Rubric &amp; Live Cliché Checker</h1>
+      <p class="subtitle">
+        Side-by-side reference for official word and character limits, the 6-dimension admissions scoring rubric, and a privacy-first browser tool that checks length compliance and flags 30+ overused admissions clichés.
+      </p>
+      <nav class="nav-pills" aria-label="Page sections">
+        <a href="#checker">Live Word &amp; Cliché Checker</a>
+        <a href="#limits">Official Limit Comparison</a>
+        <a href="#rubric">6-Dimension Evaluation Rubric</a>
+        <a href="#scoring-tools">Automated Essay Grading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Interactive Checker -->
+    <section id="checker" class="card">
+      <h2>Real-Time Word, Character &amp; Cliché Checker</h2>
+      <p class="section-desc">
+        Everything runs locally in your browser—no text is uploaded. Switch between Common App, UC PIQ, and the updated <strong>UCAS 2026/2027 3-question</strong> format.
+      </p>
+
+      <div class="mode-bar">
+        <div class="tab-group" role="tablist" aria-label="Application format">
+          <button type="button" class="mode-btn active" data-mode="commonapp">Common App (650 words)</button>
+          <button type="button" class="mode-btn" data-mode="ucpiq">UC PIQ (350 words)</button>
+          <button type="button" class="mode-btn" data-mode="ucas">UCAS 2026/2027 (3 Qs · 4,000 chars)</button>
+        </div>
+        <div class="tab-group">
+          <button type="button" id="btn-sample">Load Sample Draft</button>
+          <button type="button" id="btn-clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="checker-layout">
+        <div>
+          <div id="single-editor">
+            <textarea id="essay-input" placeholder="Paste or write your draft here to check word/character limits and scan for common admissions clichés..."></textarea>
+          </div>
+
+          <div id="ucas-editor" class="ucas-group" style="display: none;">
+            <div class="ucas-q">
+              <label for="ucas-q1">
+                <span>Q1. Why do you want to study this course or subject?</span>
+                <span class="q-meta" id="ucas-q1-meta">0 chars (min 350)</span>
+              </label>
+              <textarea id="ucas-q1" placeholder="Explain your academic motivation, key readings/projects, and why this discipline fits your goals..."></textarea>
+            </div>
+            <div class="ucas-q">
+              <label for="ucas-q2">
+                <span>Q2. How have your qualifications and studies helped you to prepare?</span>
+                <span class="q-meta" id="ucas-q2-meta">0 chars (min 350)</span>
+              </label>
+              <textarea id="ucas-q2" placeholder="Connect specific coursework, labs, extended essays, or quantitative skills to degree readiness..."></textarea>
+            </div>
+            <div class="ucas-q">
+              <label for="ucas-q3">
+                <span>Q3. What else have you done to prepare outside of education, and why are these experiences useful?</span>
+                <span class="q-meta" id="ucas-q3-meta">0 chars (min 350)</span>
+              </label>
+              <textarea id="ucas-q3" placeholder="Highlight super-curricular work, competitions, volunteering, or jobs and tie them back to skills for university..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stats-panel" aria-live="polite">
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span id="limit-label">Common App Word Budget</span>
+              <span id="limit-fraction">0 / 650 words</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+            <div><span class="status-pill st-warn" id="limit-status">Paste a draft to evaluate</span></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-val" id="m-words">0</div>
+              <div class="metric-lbl">Words</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" id="m-chars">0</div>
+              <div class="metric-lbl">Characters (incl. spaces)</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" id="m-sentences">0</div>
+              <div class="metric-lbl">Sentences</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" id="m-avg">0</div>
+              <div class="metric-lbl">Avg Words / Sentence</div>
+            </div>
+          </div>
+
+          <div class="cliche-box">
+            <h3>
+              <span>Admissions Cliché &amp; Filler Scan</span>
+              <span class="status-pill st-ok" id="cliche-count">0 flagged</span>
+            </h3>
+            <div id="cliche-results">
+              <div class="cliche-clean">No overused admissions clichés detected yet.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Official Limit Comparison Table -->
+    <section id="limits" class="card">
+      <h2>Official Word, Character &amp; Format Comparison</h2>
+      <p class="section-desc">
+        Key structural rules for the three major undergraduate admissions writing systems in the US and UK.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Official Length Limit</th>
+              <th>Prompt Structure</th>
+              <th>Recommended Sweet Spot</th>
+              <th>What Readers Prioritize</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>US Common App</strong></td>
+              <td>250–650 words (strict 650 max)</td>
+              <td>1 essay selected from 7 prompts</td>
+              <td>550–645 words</td>
+              <td>Distinct personal voice, narrative reflection, growth over time, and self-awareness.</td>
+            </tr>
+            <tr>
+              <td><strong>UC Personal Insight Questions (PIQs)</strong></td>
+              <td>Max 350 words each (4 of 8 prompts)</td>
+              <td>4 independent short responses</td>
+              <td>300–350 words per PIQ</td>
+              <td>Direct, concrete answers with evidence of impact, context, and initiative—treat like a focused interview, not creative poetry.</td>
+            </tr>
+            <tr>
+              <td><strong>UK UCAS Personal Statement (2026/2027+)</strong></td>
+              <td>4,000 characters total incl. spaces; min 350 chars per question</td>
+              <td>3 fixed questions (Course Why, Academic Prep, Outside-Education Prep)</td>
+              <td>3,600–3,980 chars total (~40% Q1 / 35% Q2 / 25% Q3)</td>
+              <td>Subject passion backed by super-curricular depth (books, lectures, projects, lab/problem-solving skills); ~80% academic focus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6-Dimension Rubric -->
+    <section id="rubric" class="card">
+      <h2>6-Dimension Admissions Essay Evaluation Rubric</h2>
+      <p class="section-desc">
+        Use this 6-criterion framework to self-audit drafts before submitting to US or UK admissions portals.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Strong (Band 4–5)</th>
+              <th>Developing (Band 3)</th>
+              <th>Weak (Band 1–2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Prompt Alignment &amp; Core Thesis</strong></td>
+              <td><span class="band band-5">Clear Focus</span><br />Directly answers every part of the prompt with a sharp central through-line that stays coherent from opening to close.</td>
+              <td><span class="band band-3">Partial Fit</span><br />Addresses the prompt loosely, or tries to squeeze 4–5 unrelated resume items without a unifying point.</td>
+              <td><span class="band band-1">Off-Prompt</span><br />Reads like a recycled template or generic biography that ignores what the question asked.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Specificity &amp; Concrete Evidence</strong></td>
+              <td><span class="band band-5">Show, Don't Tell</span><br />Uses concrete scenes, named books/theorems, specific code/lab choices, or measurable outcomes to prove claims.</td>
+              <td><span class="band band-3">Mixed Detail</span><br />Includes real activities but summarizes them abstractly ("I worked hard and led the team").</td>
+              <td><span class="band band-1">Vague Claims</span><br />Relies on unsupported adjectives ("passionate," "hardworking," "dedicated") without proof.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Intellectual Vitality &amp; Reflection Depth</strong></td>
+              <td><span class="band band-5">Deep Insight</span><br />Explains how a challenge or reading shifted perspective, raised new questions, or shaped future study goals.</td>
+              <td><span class="band band-3">Surface Lesson</span><br />Ends with a tidy moral ("I learned teamwork") instead of genuine analytical reflection.</td>
+              <td><span class="band band-1">Pure Summary</span><br />Recounts events chronologically with no analysis of what changed or why it matters.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Structure, Pacing &amp; Cohesion</strong></td>
+              <td><span class="band band-5">Tight Flow</span><br />Purposeful opening, clean paragraph transitions, and balanced space given to the most compelling evidence.</td>
+              <td><span class="band band-3">Uneven Pacing</span><br />Long backstory takes 60% of the essay, leaving the main takeaway rushed in the final paragraph.</td>
+              <td><span class="band band-1">Disjointed</span><br />Abrupt topic jumps, repetitive paragraphs, or unbalanced UCAS Q1–Q3 character distribution.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Authentic Voice &amp; Originality</strong></td>
+              <td><span class="band band-5">Distinct Voice</span><br />Natural, thoughtful prose that only this applicant could have written; zero generic clichés.</td>
+              <td><span class="band band-3">Safe / Formulaic</span><br />Competent writing but leans on familiar openings ("Ever since I was young...") or inflated diction.</td>
+              <td><span class="band band-1">Cliché-Heavy</span><br />Packed with admissions clichés, dictionary quotes, or robotic phrasing that obscures the writer.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Mechanics &amp; Limit Discipline</strong></td>
+              <td><span class="band band-5">Polished</span><br />Error-free grammar, strong active verbs, varied sentence rhythm, and optimal use of the word/character cap.</td>
+              <td><span class="band band-3">Minor Friction</span><br />Occasional wordiness, passive constructions, or noticeably under/close to minimum thresholds.</td>
+              <td><span class="band band-1">Over Limit / Rough</span><br />Exceeds word or character caps, violates UCAS 350-char minimums, or contains distracting grammar errors.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Companion Grading Tools -->
+    <section id="scoring-tools" class="cta-box">
+      <h2>Want Detailed Rubric Scoring on Your Full Draft?</h2>
+      <p class="section-desc" style="margin-bottom: 10px;">
+        After verifying word limits and trimming clichés above, you can run a structured 6-dimension evaluation and revision check with our companion grading tools:
+      </p>
+      <div class="cta-links">
+        <a href="https://statementgrader.com/">StatementGrader — Admissions Essay &amp; Personal Statement Grader</a>
+        <a href="https://statementgrader.com/ucas-personal-statement/">UCAS 2026/2027 3-Question Personal Statement Checker</a>
+        <a href="https://statementgrader.com/common-app-essay-grader/">Common App 650-Word Essay Grader</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin: 0;">
+        Open admissions writing reference hosted on GitHub Pages ·
+        <a href="https://github.com/15564412316-blip/college-admissions-essay-rubric">View Source on GitHub</a> ·
+        Companion rubric scorer: <a href="https://statementgrader.com/">statementgrader.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const CLICHES = [
+      { phrase: "from a young age", tip: "Start with a concrete moment or specific academic curiosity instead of a childhood cliché." },
+      { phrase: "ever since i was", tip: "Skip the 'ever since' opener; drop the reader directly into a recent, substantive turning point." },
+      { phrase: "passion for", tip: "Show your interest through books, projects, or experiments rather than declaring 'passion'." },
+      { phrase: "passionate about", tip: "Replace with specific actions that demonstrate sustained curiosity." },
+      { phrase: "changed my life", tip: "Explain the concrete before-and-after shift in how you think or act." },
+      { phrase: "shaped who i am", tip: "Name the exact habit, mindset, or skill you gained instead of a generic summary." },
+      { phrase: "who i am today", tip: "Too broad—connect the experience to a specific choice you made afterward." },
+      { phrase: "outside my comfort zone", tip: "Describe the actual unfamiliar constraint and how you navigated it." },
+      { phrase: "broadened my horizons", tip: "Specify the exact assumption that got challenged or the new field you explored." },
+      { phrase: "taught me the importance of", tip: "Avoid stating a moral; show the lesson applied in a later decision." },
+      { phrase: "hard work pays off", tip: "Overused truism—focus on the method or iteration that solved the problem." },
+      { phrase: "at the end of the day", tip: "Conversational filler; cut it and state your conclusion directly." },
+      { phrase: "in today's society", tip: "Generic throat-clearing; open with your specific subject or question." },
+      { phrase: "in today's world", tip: "Trim this filler phrase and get straight to the concrete issue." },
+      { phrase: "webster's dictionary", tip: "Avoid opening essays with dictionary definitions." },
+      { phrase: "merriam-webster", tip: "Avoid opening essays with dictionary definitions." },
+      { phrase: "make a difference", tip: "Too vague—define the specific problem or community outcome you aim to tackle." },
+      { phrase: "needless to say", tip: "If it's needless to say, cut the phrase to sharpen conciseness." },
+      { phrase: "always been fascinated by", tip: "Demonstrate fascination with a specific question, paper, or project." },
+      { phrase: "dream school", tip: "Focus on specific academic fit, faculty, or curriculum rather than flattery." },
+      { phrase: "prestigious", tip: "Admissions readers want academic fit, not reminders of institutional prestige." },
+      { phrase: "life-changing", tip: "Show the tangible change in behavior or thinking instead of labeling it." },
+      { phrase: "rollercoaster", tip: "Overused metaphor—describe the actual setbacks and inflection points." },
+      { phrase: "burning desire", tip: "Melodramatic phrasing; use grounded, authentic language." },
+      { phrase: "think outside the box", tip: "State the unconventional method or tradeoff you actually used." },
+      { phrase: "gave me a new perspective", tip: "Spell out what the new perspective actually is." },
+      { phrase: "in conclusion", tip: "Rarely needed in short admissions essays; let your final insight close naturally." },
+      { phrase: "since i was a child", tip: "Admissions committees care most about your high school/recent intellectual trajectory." },
+      { phrase: "never give up", tip: "Replace slogan-style resilience with what you adjusted after failing." },
+      { phrase: "silver lining", tip: "Explain the concrete insight or skill extracted from the setback." }
+    ];
+
+    const SAMPLES = {
+      commonapp: "Ever since I was twelve, I have always been fascinated by how cities move. When our neighborhood bus route was cut during sophomore year, I stopped complaining and downloaded six months of public transit GTFS schedules into a spreadsheet. Over three weekends, I mapped transfer wait times for 42 student commuters at my high school and presented a two-page proposal to the municipal transit board. Even though they only adopted one morning express stop, the process stepped me outside my comfort zone and taught me the importance of pairing data with local listening.",
+      ucpiq: "When our robotics club lost our CNC access two weeks before regionals, I redesigned the intake bracket using layered laser-cut birch and aluminum standoffs. I ran three load tests using a luggage scale until deflection stayed under 2 mm at 15 pounds. Documenting each failure in our shared CAD log cut rebuild time from four hours to forty minutes and helped two freshmen take over fabrication for the rest of the season.",
+      ucas: {
+        q1: "Reading Tim Harford's 'The Undercover Economist' pushed me beyond textbook supply-and-demand curves toward how asymmetric information distorts healthcare and housing markets. I followed up by reading Acemoglu and Robinson on institutional incentives and comparing congestion-pricing outcomes in London and Stockholm. Studying Economics at university appeals to me because it combines mathematical rigor with empirical policy evaluation.",
+        q2: "A-Level Mathematics and Further Mathematics built my comfort with calculus, probability distributions, and hypothesis testing, while History trained me to interrogate primary sources for selection bias. For my EPQ on municipal broadband subsidies, I cleaned ONS regional productivity datasets in Python and ran simple linear regressions—learning first-hand why correlation alone rarely settles policy debates.",
+        q3: "Working weekends at a local independent bookshop gave me direct exposure to inventory forecasting and margin pressure when supplier costs rose 14%. I also volunteered to run weekly GCSE numeracy workshops for Year 10 students, which forced me to break unfamiliar statistical ideas into clear, structured steps—skills that translate directly into university seminars and collaborative research."
+      }
+    };
+
+    let currentMode = "commonapp";
+    const singleEl = document.getElementById("single-editor");
+    const ucasEl = document.getElementById("ucas-editor");
+    const essayInput = document.getElementById("essay-input");
+    const q1 = document.getElementById("ucas-q1");
+    const q2 = document.getElementById("ucas-q2");
+    const q3 = document.getElementById("ucas-q3");
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).length;
+    }
+
+    function countSentences(text) {
+      const matches = text.trim().match(/[^.!?]+[.!?]+/g);
+      if (matches) return matches.length;
+      return text.trim().length > 0 ? 1 : 0;
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function analyze() {
+      let fullText = "";
+      if (currentMode === "ucas") {
+        fullText = [q1.value, q2.value, q3.value].filter(Boolean).join("\n");
+      } else {
+        fullText = essayInput.value;
+      }
+
+      const words = countWords(fullText);
+      const chars = currentMode === "ucas"
+        ? (q1.value.length + q2.value.length + q3.value.length)
+        : fullText.length;
+      const sentences = countSentences(fullText);
+      const avg = sentences > 0 ? (words / sentences).toFixed(1) : "0";
+
+      document.getElementById("m-words").textContent = words.toLocaleString();
+      document.getElementById("m-chars").textContent = chars.toLocaleString();
+      document.getElementById("m-sentences").textContent = sentences.toLocaleString();
+      document.getElementById("m-avg").textContent = avg;
+
+      const labelEl = document.getElementById("limit-label");
+      const fracEl = document.getElementById("limit-fraction");
+      const barEl = document.getElementById("bar-fill");
+      const statusEl = document.getElementById("limit-status");
+
+      if (currentMode === "commonapp") {
+        labelEl.textContent = "Common App Word Budget";
+        fracEl.textContent = `${words} / 650 words`;
+        const pct = Math.min(100, (words / 650) * 100);
+        barEl.style.width = pct + "%";
+        if (words === 0) {
+          barEl.style.background = "#94a3b8";
+          statusEl.className = "status-pill st-warn";
+          statusEl.textContent = "Paste a draft to evaluate (250–650 words)";
+        } else if (words < 250) {
+          barEl.style.background = "#d97706";
+          statusEl.className = "status-pill st-warn";
+          statusEl.textContent = `Below 250-word minimum (${250 - words} more needed)`;
+        } else if (words <= 650) {
+          barEl.style.background = "#16a34a";
+          statusEl.className = "status-pill st-ok";
+          statusEl.textContent = words >= 520 ? "Within sweet spot (250–650 words)" : "Valid length (room to add depth)";
+        } else {
+          barEl.style.background = "#dc2626";
+          statusEl.className = "status-pill st-err";
+          statusEl.textContent = `Over limit by ${words - 650} words`;
+        }
+      } else if (currentMode === "ucpiq") {
+        labelEl.textContent = "UC PIQ Word Budget";
+        fracEl.textContent = `${words} / 350 words`;
+        const pct = Math.min(100, (words / 350) * 100);
+        barEl.style.width = pct + "%";
+        if (words === 0) {
+          barEl.style.background = "#94a3b8";
+          statusEl.className = "status-pill st-warn";
+          statusEl.textContent = "Paste a UC PIQ response (max 350 words)";
+        } else if (words <= 350) {
+          barEl.style.background = "#16a34a";
+          statusEl.className = "status-pill st-ok";
+          statusEl.textContent = words >= 280 ? "Strong length (within 350-word cap)" : `Within cap (${350 - words} words remaining)`;
+        } else {
+          barEl.style.background = "#dc2626";
+          statusEl.className = "status-pill st-err";
+          statusEl.textContent = `Over 350-word limit by ${words - 350} words`;
+        }
+      } else {
+        labelEl.textContent = "UCAS 2026/2027 Character Budget";
+        fracEl.textContent = `${chars.toLocaleString()} / 4,000 chars`;
+        const pct = Math.min(100, (chars / 4000) * 100);
+        barEl.style.width = pct + "%";
+
+        const lens = [q1.value.length, q2.value.length, q3.value.length];
+        ["ucas-q1-meta", "ucas-q2-meta", "ucas-q3-meta"].forEach((id, i) => {
+          const el = document.getElementById(id);
+          const l = lens[i];
+          el.textContent = `${l} chars ${l >= 350 ? "✓" : "(min 350)"}`;
+          el.style.color = l === 0 ? "#64748b" : (l >= 350 ? "#166534" : "#b45309");
+        });
+
+        const underMinCount = lens.filter(l => l < 350).length;
+        if (chars === 0) {
+          barEl.style.background = "#94a3b8";
+          statusEl.className = "status-pill st-warn";
+          statusEl.textContent = "Fill Q1–Q3 (min 350 chars each, max 4,000 total)";
+        } else if (chars > 4000) {
+          barEl.style.background = "#dc2626";
+          statusEl.className = "status-pill st-err";
+          statusEl.textContent = `Over 4,000-character limit by ${chars - 4000} chars`;
+        } else if (underMinCount > 0) {
+          barEl.style.background = "#d97706";
+          statusEl.className = "status-pill st-warn";
+          statusEl.textContent = `${underMinCount} question(s) still below 350-char minimum`;
+        } else {
+          barEl.style.background = "#16a34a";
+          statusEl.className = "status-pill st-ok";
+          statusEl.textContent = `All 3 minimums met · ${4000 - chars} chars remaining`;
+        }
+      }
+
+      // Cliché scan
+      const lower = fullText.toLowerCase();
+      const hits = [];
+      CLICHES.forEach(c => {
+        const re = new RegExp("\\b" + escapeRegex(c.phrase) + "\\b", "gi");
+        const m = lower.match(re);
+        if (m && m.length > 0) {
+          hits.push({ phrase: c.phrase, count: m.length, tip: c.tip });
+        }
+      });
+
+      const badge = document.getElementById("cliche-count");
+      const resEl = document.getElementById("cliche-results");
+      if (hits.length === 0) {
+        badge.className = "status-pill st-ok";
+        badge.textContent = "0 flagged";
+        resEl.innerHTML = `<div class="cliche-clean">${words > 0 ? "Clean voice! No common admissions clichés detected." : "No overused admissions clichés detected yet."}</div>`;
+      } else {
+        badge.className = "status-pill st-warn";
+        badge.textContent = `${hits.length} flagged`;
+        resEl.innerHTML = `<ul class="cliche-list">${hits.map(h => `
+          <li class="cliche-item">
+            <div class="cliche-phrase">"${h.phrase}" ${h.count > 1 ? `(×${h.count})` : ""}</div>
+            <div class="cliche-tip">${h.tip}</div>
+          </li>
+        `).join("")}</ul>`;
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (currentMode === "ucas") {
+          singleEl.style.display = "none";
+          ucasEl.style.display = "flex";
+        } else {
+          singleEl.style.display = "block";
+          ucasEl.style.display = "none";
+        }
+        analyze();
+      });
+    });
+
+    document.getElementById("btn-sample").addEventListener("click", () => {
+      if (currentMode === "ucas") {
+        q1.value = SAMPLES.ucas.q1;
+        q2.value = SAMPLES.ucas.q2;
+        q3.value = SAMPLES.ucas.q3;
+      } else {
+        essayInput.value = SAMPLES[currentMode];
+      }
+      analyze();
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      essayInput.value = "";
+      q1.value = "";
+      q2.value = "";
+      q3.value = "";
+      analyze();
+    });
+
+    [essayInput, q1, q2, q3].forEach(el => el.addEventListener("input", analyze));
+    analyze();
+  </script>
+</body>
+</html>
